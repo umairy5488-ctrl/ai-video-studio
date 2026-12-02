@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0a1020"><title>AI Video Studio</title>
+<style>
+:root{--bg:#080d19;--panel:#121c2e;--panel2:#0c1526;--line:#273752;--txt:#f2f5ff;--muted:#9baac4;--a:#777cff;--b:#36dce5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 78% -10%,#30356d 0,transparent 42%),var(--bg);color:var(--txt);font:15px Inter,system-ui,Arial}
+header{height:72px;border-bottom:1px solid #24314a;display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100% - 1160px)/2));background:#091020e8;position:sticky;top:0;z-index:3;backdrop-filter:blur(12px)}
+.brand{font-size:19px;font-weight:850}.brand b{color:var(--b)}.tag{border:1px solid #3b4a69;border-radius:25px;padding:7px 11px;font-size:11px;color:#c8d4ed}
+main{max-width:1160px;margin:38px auto;padding:0 20px}.hero{text-align:center;margin-bottom:28px}.eyebrow{font-size:11px;color:var(--b);letter-spacing:2px;font-weight:800}.hero h1{font-size:clamp(30px,5vw,47px);margin:10px 0 6px;letter-spacing:-1.4px}.hero p{color:var(--muted);margin:0}
+.layout{display:grid;grid-template-columns:1.1fr .9fr;gap:19px}.panel{background:linear-gradient(150deg,#152139,#101827);border:1px solid var(--line);border-radius:19px;padding:21px;box-shadow:0 18px 50px #0003}.panel h2{font-size:17px;margin:0 0 17px}.label{display:block;font-size:13px;font-weight:700;color:#d1dcf0;margin:16px 0 8px}
+textarea,select{width:100%;background:#0a1424;border:1px solid #2b3d5c;color:var(--txt);border-radius:11px;padding:12px;font:inherit;outline:none}textarea{height:137px;resize:vertical;line-height:1.5}textarea:focus,select:focus{border-color:var(--a)}
+.help{font-size:11px;color:var(--muted);line-height:1.5;margin-top:6px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.choices{display:flex;gap:8px}.choice{flex:1;text-align:center;border:1px solid #2b3d5c;background:#0a1424;color:#c5d2e9;border-radius:10px;padding:10px 4px;cursor:pointer;font-size:12px}.choice.active{border-color:#8585ff;background:#292d56;color:white}
+.switch{display:flex;justify-content:space-between;align-items:center;padding:8px 0;color:#d7e0f1;font-size:13px}.switch input{accent-color:#777cff;width:17px;height:17px}
+button{border:0;border-radius:11px;background:linear-gradient(100deg,#5c6af4,#895af4);color:white;font-weight:800;padding:14px 18px;cursor:pointer}.generate{width:100%;margin-top:19px;font-size:15px}button:disabled{opacity:.55;cursor:wait}
+.preview{min-height:320px;border:1px dashed #394968;border-radius:14px;background:linear-gradient(145deg,#0d192b,#080e19);display:flex;align-items:center;justify-content:center;text-align:center;padding:18px}.preview .play{font-size:42px}.preview p{font-size:12px;color:var(--muted);line-height:1.6}.progress{height:6px;background:#283650;border-radius:9px;overflow:hidden;margin-top:9px}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--a),var(--b));transition:width .4s}.status{display:none;background:#0a1424;border:1px solid #283a56;border-radius:11px;padding:12px;margin-top:13px;font-size:12px;color:#d2def3}.status.show{display:block}.download{display:none;width:100%;margin-top:12px;text-align:center;text-decoration:none;background:#173d42;border:1px solid #286b70;color:#b5ffff;padding:13px;border-radius:10px;font-weight:800}.smallnote{font-size:11px;color:#8e9fba;line-height:1.65;margin:15px 0 0}.foot{text-align:center;color:#6f819f;font-size:11px;margin:25px 0 40px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}header{padding:0 18px}.preview{min-height:230px}main{margin-top:25px}}
+</style></head><body>
+<header><div class="brand">✦ AI <b>VIDEO STUDIO</b></div><div class="tag">TEXT TO VIDEO · AUDIO</div></header>
+<main><section class="hero"><div class="eyebrow">YOUR IDEAS, BROUGHT TO LIFE</div><h1>Create videos with AI</h1><p>Write a prompt, select minutes, and generate a video with synchronized AI audio.</p></section>
+<div class="layout">
+<section class="panel"><h2>✍️ Create your video</h2>
+<label class="label" for="prompt">Describe your video</label><textarea id="prompt" placeholder="A cinematic drone shot over beautiful green mountains at sunrise, a river flowing through the valley, realistic details, smooth camera movement, golden lighting..."></textarea>
+<div class="help">Tip: describe the subject, setting, camera movement, lighting and visual style. For longer videos, your prompt is used to create a sequence of clips.</div>
+<div class="two"><div><label class="label" for="duration">Video length</label><select id="duration"><option value="6">6 seconds</option><option value="10" selected>10 seconds</option><option value="20">20 seconds</option><option value="30">30 seconds</option><option value="60">1 minute</option><option value="120">2 minutes</option><option value="180">3 minutes</option><option value="240">4 minutes</option><option value="300">5 minutes</option></select></div>
+<div><label class="label" for="resolution">Resolution</label><select id="resolution"><option value="720p">720p HD</option><option value="1080p" selected>1080p Full HD</option><option value="1440p">1440p</option><option value="2160p">4K (if supported)</option></select></div></div>
+<label class="label">Video format</label><div class="choices" id="ratios"><div class="choice active" data-value="9:16">▯<br>Portrait 9:16</div><div class="choice" data-value="16:9">▭<br>Landscape 16:9</div></div>
+<label class="label">Audio</label><div class="switch"><span>Generate synchronized AI audio</span><input id="audio" type="checkbox" checked></div>
+<div class="help">The AI model creates audio together with the video. The exact mix of ambience, effects, music or speech depends on the prompt and model output.</div>
+<button class="generate" id="generate">✦ Generate my video</button>
+<div class="status" id="status"><div id="statusText">Preparing...</div><div class="progress"><span id="bar"></span></div></div>
+<p class="smallnote">Long videos are created from multiple clips and joined together. Generation uses paid provider credits. The model currently generates clips up to 20 seconds each; the website combines clips for longer selections.</p>
+</section>
+<section class="panel"><h2>🎬 Your video</h2><div class="preview" id="preview"><div><div class="play">▶</div><strong>Your video preview appears here</strong><p>Write a prompt and press Generate.<br>When complete, preview and download your MP4.</p></div></div><a class="download" id="download" href="#" download>⬇ Download MP4 video</a><p class="smallnote">Generated videos are saved on the server's local data folder. For production deployment, connect persistent storage so videos remain available after server restarts.</p></section>
+</div><div class="foot">AI Video Studio · Powered by LTX-2.5 through fal.ai</div></main>
+<script>
+let ratio="9:16";
+document.querySelectorAll(".choice").forEach(el=>el.addEventListener("click",()=>{document.querySelectorAll(".choice").forEach(x=>x.classList.remove("active"));el.classList.add("active");ratio=el.dataset.value;}));
+const $=id=>document.getElementById(id);
+$("generate").addEventListener("click",async()=>{
+ const prompt=$("prompt").value.trim(); if(!prompt){alert("Please describe your video first.");return;}
+ $("generate").disabled=true;$("download").style.display="none";$("preview").innerHTML="<div><div class='play'>⏳</div><strong>Submitting your video...</strong><p>Please keep this page open.</p></div>";
+ $("status").classList.add("show");$("statusText").textContent="Sending request to AI...";$("bar").style.width="4%";
+ try{
+  const r=await fetch("/api/generate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt,duration:Number($("duration").value),resolution:$("resolution").value,aspect_ratio:ratio,generate_audio:$("audio").checked})});
+  const data=await r.json();if(!r.ok)throw new Error(data.error||"Could not start generation.");
+  const job=data.jobId;
+  while(true){
+   await new Promise(ok=>setTimeout(ok,4000));
+   const sr=await fetch("/api/jobs/"+encodeURIComponent(job));const s=await sr.json();if(!sr.ok)throw new Error(s.error||"Could not check job.");
+   $("statusText").textContent=s.message||("Generating clip "+(s.completed||0)+" of "+(s.total||1)+"...");
+   $("bar").style.width=Math.max(5,Math.round((s.progress||0)*100))+"%";
+   if(s.status==="completed"){
+    $("preview").innerHTML='<video controls playsinline style="width:100%;max-height:500px;border-radius:12px" src="'+s.videoUrl+'"></video>';
+    $("download").href=s.videoUrl;$("download").style.display="block";$("statusText").textContent="Your video is ready!";$("bar").style.width="100%";break;
+   }
+   if(s.status==="failed")throw new Error(s.error||"Video generation failed.");
+  }
+ }catch(e){$("statusText").textContent=e.message;$("preview").innerHTML="<div><div class='play'>⚠️</div><strong>Generation could not finish</strong><p>"+e.message.replace(/[<>&]/g,"")+"</p></div>";}
+ finally{$("generate").disabled=false;}
+});
+</script></body></html>
